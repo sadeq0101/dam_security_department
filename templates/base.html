@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}سیستم{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+</head>
+
+
+<body>
+
+<div id="toast-container"></div>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    <script id="flashed-messages" type="application/json">
+        {{ messages | tojson }}
+    </script>
+{% endwith %}
+
+
+<script>
+
+function showToast(message, category) {
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+
+    toast.className = `toast toast-${category}`;
+    toast.innerText = message;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 4000);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const flashedData = document.getElementById("flashed-messages");
+
+    if (flashedData) {
+        const messages = JSON.parse(flashedData.textContent);
+
+        messages.forEach(function(item) {
+            const category = item[0];
+            const message = item[1];
+            showToast(message, category);
+        });
+    }
+});
+</script>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

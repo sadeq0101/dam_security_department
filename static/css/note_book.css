@@ -1,0 +1,205 @@
+ body{
+    direction: rtl;
+    text-align: center;
+    background-color: #1E1E2E;
+ }
+
+.main-container{
+    display: block;
+    font-family: "A  Mitra_1 (MRT)",sans-serif;
+    color: #E4E4E7;
+}
+
+.header{
+    display: inline-flex;
+    gap: 30px;
+}
+
+.add-note{
+    display: flex;
+    width: max-content;
+    height: 30px;
+    margin-top: 10px;
+}
+.add-note button{
+    border-color: #fbfbfb;;
+    cursor: pointer;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: 16px;
+    border-radius: 5px;
+    background-color: #00A250;
+    color: white;
+}
+.add-note button:hover{
+    background-color: #ffd500;
+    color: #000939;
+}
+
+.table-container{
+    display: block;
+    margin-right: 1%;
+    margin-left: 1%;
+    width: 100%;
+    border-radius: 6px;
+    text-align: center;
+}
+
+table{
+    table-layout: auto;
+    overflow-y: auto;
+    min-width: 800px;
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) {
+background-color: #2F2F40;
+}
+
+td:nth-child(2) {
+    word-wrap: break-word;     /* شکستن کلمات طولانی */
+    word-break: break-word;    /* پشتیبانی بهتر برای مرورگرها */
+    white-space: normal;       /* اجازه می‌دهد متن به خط بعدی برود */
+}
+
+th{
+    padding-right: 5px;
+    padding-left: 15px;
+    padding-bottom: 10px ;
+    color: #fffd00;
+}
+td{
+    padding: 5px 0 5px 15px;
+
+}
+
+
+
+.search label{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    color: #baff00;
+    font-size: 18px;
+    border-radius: 6px;
+}
+.search select,
+.search input{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    color: #1e1f22;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+    border-color: #7a6b00;
+    margin-top: 10px;
+}
+
+
+#noteBookDialog{
+    border-color: #999999;
+    border-radius: 6px;
+    max-width: 400px;
+    width: 100%;
+    background: #1E1E2E;
+    text-align: center;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+}
+#noteBookDialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+#noteBookDialog input{
+    width: 200px;
+}
+#noteBookDialog input,
+#noteBookDialog textarea{
+    border-radius: 6px;
+    border-color: #7a6b00;
+    font-size: 18px;
+    background-color: #d7d6d6;
+    text-align: center;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+}
+#noteBookDialog textarea{
+    resize: vertical;
+    min-height: 60px;
+    max-width: 250px;
+    width: 100%;
+}
+#noteBookDialog button{
+    margin-top: 10px;
+    border-color: #7a6b00;;
+    cursor: pointer;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: 16px;
+    border-radius: 5px;
+}
+#noteBookDialog button:hover{
+    background-color: #ffd500;
+    color: #000939;
+}
+#noteBookDialog label{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: 16px;
+    display: block;
+    color: yellow;
+    margin-bottom: 2%;
+    margin-top: 5%;
+}
+
+
+#more-notes{
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: none;
+    color: yellow;
+    background-color: transparent;
+    cursor: pointer;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: 16px;
+    border-radius: 5px;
+    /*display: none;*/
+
+}
+#more-notes:hover{
+    color: white;
+}
+
+
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+
+.home-button{
+    width: 50px;
+    height: 50px;               /* یک مربع واقعی */
+    display: flex;
+    align-items: center;        /* آیکون دقیقاً وسط */
+    justify-content: center;
+    font-size: 30px;            /* اندازه متناسب */
+    line-height: 1;             /* baseline حذف → آیکون دقیق وسط */
+    background: none;
+    border: none;
+    color: #E4E4E7;
+    cursor: pointer;
+}
+
+.home-button:hover {
+    color: yellow;
+    background-color: transparent;
+}
+
+
+
+table {
+  counter-reset: rowNumber; /* شروع شمارنده */
+}
+
+table tbody tr {
+  counter-increment: rowNumber; /* افزایش شمارنده به ازای هر tr */
+}
+
+table tbody tr td:first-child::before {
+  content: counter(rowNumber); /* نمایش شماره */
+}

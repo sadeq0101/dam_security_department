@@ -1,0 +1,155 @@
+ body{
+    direction: rtl;
+    background-color: #1E1E2E;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+ }
+
+.main-container{
+
+    color: #E4E4E7;
+}
+
+
+.filter-and-buttons .home-button button {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background: transparent;   /* حذف پس زمینه */
+    border: none;              /* حذف کادر */
+    color: white;              /* رنگ آیکون */
+    font-size: 35px;           /* بزرگتر شدن آیکون */
+    cursor: pointer;
+    padding: 6px;
+}
+
+.filter-and-buttons .home-button button:hover {
+    color: yellow;
+    background-color: transparent;
+}
+
+
+.table-container{
+    margin-top: 15px;
+    height: 500px;
+    width: auto;
+    border: 1px solid #444;
+    border-radius: 6px;
+    overflow-y: auto;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.main-container input{
+    width: 150px;
+    height: 30px;
+    background-color: #d7d6d6;
+    font-size: 16px;
+    border-radius: 6px;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    margin-left: 10px;
+    margin-right: 10px;
+    text-align: center;
+    margin-top: 10px;
+    border-color: #7a6b00;
+}
+
+.filter-and-buttons select{
+    border-color: #7a6b00;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    color: #1e1f22;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+    margin-top: 10px;
+    height: 35px;
+}
+.filter-and-buttons{
+
+    display: flex;
+ }
+
+#fields{
+    margin-right: 20px;
+}
+
+
+.filter-and-buttons button{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    background-color: #d7d6d6;
+    border-color: #7a6b00;
+    color: #1d1e21;
+    border-radius: 6px;
+    height: 35px;
+    margin-top: 10px;
+ }
+.filter-and-buttons button:hover{
+    color: white;
+    background-color: #00A250;
+
+  }
+table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) {
+background-color: #2F2F40;
+}
+
+th{
+    padding-right: 5px;
+    padding-left: 15px;
+    padding-bottom: 10px ;
+    color: yellow;
+
+}
+td{
+    padding: 5px 0 5px 15px;
+}
+
+.search-filter{
+    margin-right: 10px;
+    }
+.search-filter label{
+    color: #baff00;;
+}
+
+h3{
+    text-align: center;
+}
+
+.search label{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: 18px;
+    border-radius: 6px;
+
+}
+.search select,
+.search input{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    color: #1e1f22;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+    border-color: #7a6b00;
+    margin-top: 10px;
+
+}
+
+
+.report-title {
+        font-family: "A  Mitra_1 (MRT)", sans-serif;
+        color: #ffffff; /* رنگ متن ثابت */
+        direction: rtl;
+    }
+
+    /* استایل برای بخش‌های متغیر */
+    .data-highlight {
+        color: #f3cb00;
+        font-weight: bold;
+        padding: 0 4px;
+        direction: rtl;
+    }

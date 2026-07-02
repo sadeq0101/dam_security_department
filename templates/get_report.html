@@ -1,0 +1,164 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>گزارش گیری</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/get_report.css') }}">
+
+</head>
+<body>
+
+<div class="main-container">
+
+    <form class="filter-and-buttons" method="POST">
+
+        <div class="search-filter">
+            <label for="select_filter">گزارش گیری  بر اساس:</label>
+
+                <select id="select_filter" name="filter" onchange="updateFields()">
+                    <option value="date">تاریخ</option>
+                    <option value="date_car_plate">پلاک و تاریخ</option>
+                    <option value="date_driver_name">نام راننده و تاریخ</option>
+                </select>
+        </div>
+
+        <div id="fields">
+        </div>
+
+        <div>
+            <button type="submit" id="search-button" formaction="/report_process">🔍</button>
+            <button type="submit" id='excel-button' formaction="/report_excel">Excel 📗</button>
+            <button type="submit" id='pdf-button' formaction="/report_html">نسخه چاپی 🖨️️</button>
+        </div>
+
+        <div class="home-button">
+            <button type="button" onclick="location.href='/traffic_form'" >🏠︎</button>
+        </div>
+
+    </form>
+
+    <div class="table-container" dir="rtl">
+        <table id="reportTable">
+            <thead>
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام راننده</th>
+                    <th>پلاک</th>
+                    <th>مدل خودرو</th>
+                    <th>تاریخ ورود</th>
+                    <th>ساعت ورود</th>
+                    <th>توضیحات ورود</th>
+                    <th>سرنشین ورودی</th>
+                    <th>تاریخ خروج</th>
+                    <th>ساعت خروج</th>
+                    <th>مهمان</th>
+                    <th>بازرس ورودی</th>
+                    <th>نگهبان ورودی</th>
+                    <th>سرشیفت ورودی</th>
+                    <th>بازرس خروجی</th>
+                    <th>نگهبان خروجی</th>
+                    <th>سرشیفت خروجی</th>
+                    <th>توضیحات خروجی</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportBody">
+                {% if results %}
+                {% for item in results %}
+                    <tr>
+                    <td style="color: yellow">{{ loop.index }}</td>
+                    <td>{{item.driver_name}}</td>
+                    <td>{{item.car_plate}}</td>
+                    <td>{{item.car_model}}</td>
+                    <td>{{item.entering_date if item.entering_date is not none else ''}}</td>
+                    <td>{{item.entering_time if item.entering_time is not none else ''}}</td>
+                    <td>{{item.entering_explanation if item.entering_explanation is not none else ''}}</td>
+                    <td>{{item.passenger_name if item.passenger_name is not none else ''}}</td>
+                    <td>{{item.exiting_date}}</td>
+                    <td>{{item.exiting_time}}</td>
+                    <td>{{item.is_guest if item.is_guest is not none else ''}}</td>
+                    <td>{{item.entering_detective_name if item.entering_detective_name is not none else ''}}</td>
+                    <td>{{item.entering_guard_name if item.entering_guard_name is not none else ''}}</td>
+                    <td>{{item.entering_shift_head_name if item.entering_shift_head_name is not none else ''}}</td>
+                    <td>{{item.exiting_detective_name}}</td>
+                    <td>{{item.exiting_guard_name}}</td>
+                    <td>{{item.exiting_shift_head_name}}</td>
+                    <td>{{item.exiting_explanation}}</td>
+                </tr>
+                {% endfor %}
+        {% endif %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* search filters hide and show */
+function updateFields() {
+  const container = document.getElementById('fields');
+  container.innerHTML = ""; // پاکسازی قبلی
+  const selected = document.getElementById('select_filter').value;
+
+  // تاریخ همیشه لازم هست
+    const dateLabelFrom = '<label for="date-from" style="color:#baff00;">از</label>';
+    const dateFieldFrom = '<input type="text" id="date-from" name="date_from" maxlength="10" minlength="10" placeholder="1405-12-08" required>';
+
+    const dateLabelTo = '<label for="date-to" style="color:#baff00;">تا</label>';
+    const dateFieldTo = '<input type="text" id="date-to" name="date_to" maxlength="10" minlength="10" placeholder="1406-01-18" required>';
+
+
+  if (selected === 'date') {
+      container.innerHTML = dateLabelFrom + dateFieldFrom + dateLabelTo + dateFieldTo;
+        DateFormat('date-from')
+        DateFormat('date-to')
+  }
+
+  else if (selected === 'date_car_plate') {container.innerHTML = dateLabelFrom + dateFieldFrom + dateLabelTo + dateFieldTo +
+      '<input type="text" id="car-plate" name="car_plate" placeholder="پلاک خودرو" required>';
+        DateFormat('date-from')
+        DateFormat('date-to')
+  }
+
+  else if (selected === 'date_driver_name') {
+    container.innerHTML = dateLabelFrom + dateFieldFrom + dateLabelTo + dateFieldTo +
+      '<input type="text" id="driver-name" name="driver_name" placeholder="نام راننده" required>';
+        DateFormat('date-from')
+        DateFormat('date-to')
+  }
+
+}
+window.onload = updateFields; // مقدار اولیه
+
+
+
+function DateFormat(inputID){
+
+    const input = document.getElementById(inputID)
+
+    input.addEventListener('input', function(e) {
+
+        let value = e.target.value;
+        let cleanValue = value.replace(/[^0-9]/g, '');
+        let formattedValue = '';
+
+        if (cleanValue.length <= 4) {formattedValue = cleanValue;}
+        else if (cleanValue.length <= 6) {formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);}
+        else {formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8);}
+
+        e.target.value = formattedValue;
+    })
+}
+</script>
+
+
+</body>
+<!--</html>-->
+{% endblock %}

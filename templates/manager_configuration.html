@@ -1,0 +1,307 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+{% block content %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>تنظیمات</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manager_configuration.css') }}">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <div class="add-system-class">
+
+            <fieldset>
+
+                <legend>افزودن سیستم</legend>
+
+                <div class="add-system">
+
+                    <div class="labels">
+                        <label for="system-name">نام سیستم</label>
+                        <label for="ip">IP</label>
+                        <label for="port">Port</label>
+                        <label for="system-use">کاربری</label>
+                    </div>
+
+                    <div class="inputs">
+                        <input type="text" id="system-name" name="system_name" required>
+                        <input type="text" id="ip" name="ip" required>
+                        <input type="number" id="port" name="port" required>
+                        <select id="system-use">
+                            <option id="manager-system">سیستم مدیریت</option>
+                            <option id="user-system">کاربر</option>
+                        </select>
+                        <button id="add-system-button" class="submit-row">ثبت سیستم</button>
+                    </div>
+
+                </div>
+
+                <table id="systems-table">
+
+                   <thead>
+                       <tr>
+                           <th>ردیف</th>
+                           <th>حذف</th>
+                           <th>نام سیستم</th>
+                           <th>IP</th>
+                           <th>Port</th>
+                           <th>نوع سیستم</th>
+                       </tr>
+                   </thead>
+
+                   <tbody>
+                        {% for system in systems %}
+                        <tr>
+                            <td style="color: yellow">{{ loop.index }}</td>
+                            <td>
+                                <button class="remove-button" data-id="{{ system._id }}">X</button>
+                            </td>
+                            <td>{{ system.system_name }}</td>
+                            <td>{{ system.ip }}</td>
+                            <td>{{ system.port }}</td>
+                            <td>{% if system.managing_system %}
+                                    مدیر
+                                  {% else %}
+                                    کاربر
+                                  {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </fieldset>
+
+        </div>
+
+        <div class="add-user-class">
+
+            <fieldset>
+
+                <legend>افزودن مدیر</legend>
+
+                <div class="add-user">
+
+                    <div class="labels">
+                        <label for="user-name">نام کاربری</label>
+                        <label for="password">گذرواژه</label>
+                        <label for="manager-name">نام مدیر</label>
+                    </div>
+
+                    <div class="inputs">
+                        <input type="text" id="user-name" name="username" required>
+                        <input type="password" id="password" name="password">
+                        <input type="text" id="manager-name" name="manager_name" required>
+                        <button id="add-manager-button" class="submit-row">افزودن مدیر</button>
+                    </div>
+
+                </div>
+
+
+            <table id="managers-table">
+
+                   <thead>
+                       <tr>
+                           <th>ردیف</th>
+                           <th>حذف</th>
+                           <th>نام</th>
+                           <th>نام کاربری</th>
+                       </tr>
+                   </thead>
+
+                   <tbody>
+                        {% for manager in managers %}
+                        <tr>
+                            <td style="color: yellow">{{ loop.index }}</td>
+                            <td>
+                                <button class="remove-button" data-id="{{ manager._id}}">X</button>
+                            </td>
+                            <td>{{ manager.name }}</td>
+                            <td>{{ manager.username }}</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </fieldset>
+
+        </div>
+
+    </div>
+
+    <footer class="home-footer">
+            <button class="home-button" type="button" name='home_button' onclick=location.href="/management">🏠︎</button>
+    </footer>
+
+<script>
+
+// add manager button handler
+const addManagerBtn = document.getElementById('add-manager-button')
+const usernameField =  document.getElementById('user-name')
+const passwordField =  document.getElementById('password')
+const managerNameField = document.getElementById('manager-name')
+
+if (addManagerBtn){
+    addManagerBtn.addEventListener('click', async() =>{
+
+        const data = {
+            username: usernameField.value.trim(),
+            password: passwordField.value.trim(),
+            name: managerNameField.value.trim(),
+        };
+
+        if (data.username==='' || data.password==='' || data.name===''){
+            showToast('تمام موارد فرم را پر کنید', 'warning')
+            return
+        }
+
+        const response = await fetch('/add_manager', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+    });
+
+        const result = await response.json();
+        showToast(result.message, result.category)
+
+        usernameField.value= ''
+        passwordField.value= ''
+        managerNameField.value= ''
+
+    })
+}
+
+
+// add new system
+const addSystemBtn = document.getElementById('add-system-button')
+const ipField = document.getElementById('ip')
+const portField = document.getElementById('port')
+const systemNameField = document.getElementById('system-name')
+const systemUseSelect = document.getElementById('system-use')
+if (addSystemBtn){
+    addSystemBtn.addEventListener('click', async() =>{
+
+        const data = {
+            ip: ipField.value.trim(),
+            port: portField.value.trim(),
+            system_name: systemNameField.value.trim(),
+            system_use: systemUseSelect.value
+        };
+
+        if (data.ip==='' || data.port==='' || data.system_name===''){
+            showToast('تمام موارد فرم را پر کنید', 'warning')
+            return
+        }
+
+        const response = await fetch('/add_system', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+    });
+
+        const result = await response.json();
+
+        ipField.value = ''
+        portField.value = ''
+        systemNameField.value = ''
+
+        location.reload()
+
+    })
+}
+
+// remove a manager
+const managerDeleteBtn = document.getElementsByClassName('remove-button')
+
+for (let btn of managerDeleteBtn){
+
+    btn.addEventListener('click', function (){
+
+        const rowID = this.dataset.id
+
+            fetch("/remove_a_manager", {
+
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+
+                manager_id: rowID,
+
+            })
+        })
+
+        .then(res => res.json())
+            .then(data => {
+
+                if (data.success){
+                    showToast(data.message, data.category)
+
+                    location.reload()
+                } else {
+                    showToast(data.message, data.category)
+                }
+            })
+
+    })
+}
+
+
+// systems delete button
+const systemDeleteBtn = document.getElementsByClassName('remove-button')
+for (let btn of systemDeleteBtn) {
+
+    btn.addEventListener('click', function (){
+        const rowID = this.dataset.id
+        console.log(rowID)
+        fetch("/remove_a_system", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                system_id: rowID,
+
+            })
+        })
+
+        .then(res => res.json())
+            .then(data => {
+
+                if (data.success){
+                    showToast(data.message, data.category)
+
+                    location.reload()
+                } else {
+                    showToast(data.message, data.category)
+                }
+            })
+
+    })
+}
+
+
+// hide empty table
+const table = document.getElementById('systems-table')
+document.addEventListener('DOMContentLoaded', ()=>{
+
+    if (table){
+        if (table.rows.length < 2){
+            table.classList.add('hidden');
+        }
+    }
+})
+
+
+</script>
+
+</body>
+</html>
+
+{% endblock %}

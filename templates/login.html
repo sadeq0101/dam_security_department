@@ -1,0 +1,155 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+
+{% block title %}
+شروع به کار
+{% endblock %}
+
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>ورود</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="main-container">
+
+           <div>
+
+               <h3>اطلاعات شیفت کاری</h3>
+
+               <div class="form-container">
+
+                     <div class="shift-form">
+
+                         <form method="post">
+
+                             <div style="display: flex">
+                                 <label for="detective_name"> بازرس</label>
+                                 <input id="detective_name" name="detective_name" type="text" required>
+                            </div>
+
+                             <div style="display: flex">
+                                 <label for="guard_name">نگهبان</label>
+                                 <input id="guard_name" name="guard_name" type="text" required>
+                             </div>
+
+                             <div style="display: flex">
+                                 <label for="shift_head_name">سرشیفت</label>
+                                 <input id="shift_head_name" name="shift_head_name" type="text" required>
+                             </div>
+
+                             <div style="display: flex">
+                                 <label for="gate_name">دروازه</label>
+<!--                                 <input id="gate_name" name="gate_name" type="number" required>-->
+                                 <select id="gate_name" name="gate_name" required>
+                                     {% for system in systems %}
+                                    <option>{{system.system_name}}</option>
+                                    {% endfor %}
+                                 </select>
+                             </div>
+
+                             <div style="display: flex">
+                                 <label for="shift_type">نوع شیفت</label>
+                                     <select id="shift_type" name="shift_type" required>
+                                         <option>صبح کاری</option>
+                                         <option>شب کاری</option>
+                                         <option>عصر کاری</option>
+                                     </select>
+                            </div>
+
+                             <div style="display: flex">
+                                 <label for="shift-start-time">ساعت</label>
+                                 <input id="shift-start-time" name="shift_start_time" type="time" value="{{ time_24 }}" required>
+                             </div>
+
+                             <div style="display: flex">
+                                 <label for="shift-start-date">تاریخ</label>
+                                 <input id="shift-start-date" name="shift_start_date" type="text" minlength="10" maxlength="10" value="{{ date_shamsi }}" required>
+                             </div>
+
+                             <div>
+                                 <button type="submit" id="start_shift">شروع شیفت</button>
+                             </div>
+
+                         </form>
+
+                     </div>
+
+               </div>
+           </div>
+
+
+            <div class="h-divider"></div>
+
+            <div>
+                <h3>بخش مدیریت</h3>
+
+                <div class="form-container">
+
+                    <div class="manager-panel-form">
+                       <form method="post"  action="/manager_login">
+
+                        <div style="display: flex">
+                            <label for="manager-username">نام کاربری</label>
+                            <input id="manager-username" name='username' type="text" required>
+                        </div>
+
+                        <div style="display: flex" >
+                            <label for="manager-password">گذرواژه</label>
+                            <input id="manager-password" name='password' type="password" required>
+                        </div>
+
+                        <button class="manager-login-button" id="manager-page" type="submit">ورود</button>
+
+                    </form>
+                    </div>
+
+                </div>
+            </div>
+
+
+    </div>
+
+<script>
+
+// handle date formatting
+const shiftStartDateInput = document.getElementById('shift-start-date');
+
+shiftStartDateInput.addEventListener("input", function(e) {
+    let value = e.target.value;
+    let cursorPosition = e.target.selectionStart; // موقعیت کرسر
+
+    let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+    let formattedValue = '';
+
+    if (cleanValue.length <= 4) {
+        formattedValue = cleanValue;
+    } else if (cleanValue.length <= 6) {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+    } else {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+    }
+
+    e.target.value = formattedValue;
+
+    let newCursorPosition = formattedValue.length;
+    e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+});
+
+
+
+</script>
+
+</body>
+<!--</html>-->
+{% endblock %}

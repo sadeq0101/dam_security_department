@@ -1,0 +1,91 @@
+
+<!--<dialog id='onlyExitDialog' class="only-exit-dialog">-->
+
+<!--    <div class="only-exit-dialog-labels">-->
+<!--        <label for="onlyExit-car-plate">پلاک خودرو</label>-->
+<!--        <label for="onlyExit-driver-name">نام راننده</label>-->
+<!--        <label for="onlyExit-car-model">مدل خودرو</label>-->
+<!--        <label for="onlyExit-exiting-time">ساعت خروج</label>-->
+<!--        <label for="onlyExit-exiting-date">تاریخ خروج</label>-->
+<!--        <label for="onlyExit-exiting-explanation">توضیحات</label>-->
+<!--    </div>-->
+
+<!--    <div class="only-exit-dialog-inputs">-->
+<!--        <input id="onlyExit-car-plate" name="car_plate" type="text" placeholder="123م45">-->
+<!--        <input id="onlyExit-driver-name" name="driver_name" type="text" placeholder="محمد رجایی فرد">-->
+<!--        <input id="onlyExit-car-model" name="car_model" type="text" placeholder="سمند سفید">-->
+<!--        <input type="time" id="onlyExit-exiting-time" name="exiting_time" value="{{ time_24 }}">-->
+<!--        <input type="text" id="onlyExit-exiting-date" maxlength="10" minlength="10" name="exiting_date" value="{{ date_shamsi }}">-->
+<!--        <textarea id="onlyExit-exiting-explanation" name="exiting_explanation" rows="5"></textarea>-->
+
+<!--        <div>-->
+<!--            <button id="confirmOnlyExit" type="button" >ثبت خروج</button>-->
+<!--            <button id="cancelOnlyExit" onclick="document.getElementById('onlyExitDialog').close()">انصراف</button>-->
+<!--        </div>-->
+
+<!--    </div>-->
+
+<!--</dialog>-->
+
+
+
+
+
+
+
+
+<dialog id='onlyExitDialog' class="only-exit-dialog">
+
+    <label for="onlyExit-car-plate">پلاک خودرو</label>
+    <input id="onlyExit-car-plate" name="car_plate" type="text" placeholder="123م45">
+
+    <label for="onlyExit-car-model">مدل خودرو</label>
+    <input id="onlyExit-car-model" name="car_model" type="text" placeholder="سمند سفید">
+
+    <label for="onlyExit-driver-name">نام راننده</label>
+    <input id="onlyExit-driver-name" name="driver_name" type="text" placeholder="محمد رجایی فرد">
+
+    <label for="onlyExit-exiting-time">ساعت خروج</label>
+    <input type="time" id="onlyExit-exiting-time" name="exiting_time">
+
+    <label for="onlyExit-exiting-date">تاریخ خروج</label>
+    <input type="text" id="onlyExit-exiting-date" maxlength="10" minlength="10" name="exiting_date" value="{{ date_shamsi }}">
+
+    <label for="onlyExit-exiting-explanation">توضیحات</label>
+    <textarea id="onlyExit-exiting-explanation" name="exiting_explanation" rows="5"></textarea>
+
+    <div>
+        <button id="confirmOnlyExit" type="button" >ثبت خروج</button>
+        <button id="cancelOnlyExit" onclick="document.getElementById('onlyExitDialog').close()">انصراف</button>
+    </div>
+
+</dialog>
+
+
+
+<script>
+const onlyExitExitingDate = document.getElementById("onlyExit-exiting-date");
+
+onlyExitExitingDate.addEventListener("input", function(e) {
+    let value = e.target.value;
+    let cursorPosition = e.target.selectionStart; // موقعیت کرسر
+
+    let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+    let formattedValue = '';
+
+    if (cleanValue.length <= 4) {
+        formattedValue = cleanValue;
+    } else if (cleanValue.length <= 6) {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+    } else {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+    }
+
+    e.target.value = formattedValue;
+
+    let newCursorPosition = formattedValue.length;
+    e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+});
+</script>

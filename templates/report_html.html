@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+
+        <title>گزارش تردد</title>
+
+        <style>
+
+@media print {
+    .print-button {
+        display: none !important;
+    }
+}
+
+@page {
+    /* No printer margins */
+    margin: 0;
+    size: A4 landscape;
+    }
+
+    body{
+        font-family: "A  Mitra_1 (MRT)", sans-serif;
+        text-align: center;
+    }
+    thead {
+        display: table-header-group;
+        background-color: #d5d0d0;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    table {
+        page-break-inside: auto;
+        border-collapse: collapse;
+        table-layout: auto;
+    }
+    table th, table td {
+        border: 1px solid #444; /* خطوط عمودی + افقی */
+        padding: 6px;
+    }
+
+    h2{
+        text-align: center;
+    }
+    td{
+        padding-right: 5px;
+        padding-left: 5px;
+        padding-top: 5px;
+        font-size: 12px;
+    }
+    th{
+        padding-right: 5px;
+        padding-left: 5px;
+        padding-bottom: 5px ;
+        font-size: 13px;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #edeaea;
+    }
+
+
+    .print-button{
+        margin-top: 10px;
+        border-color: black;
+        cursor: pointer;
+        font-family: "A  Mitra_1 (MRT)", sans-serif;
+        font-size: 16px;
+        border-radius: 6px;
+        background-color: #f3cb00;
+    }
+    .print-button:hover{
+        color: whitesmoke;
+        background-color: #00c853;
+    }
+
+
+        </style>
+
+    </head>
+    <body>
+
+        {% for item in data %}
+        <h3>
+        گزارش تردد از <span style="color: blue; font-weight: bold; text-decoration: underline ">{{ item.date_from }}</span>
+            تا <span style="color: #ff0000; font-weight: bold; text-decoration: underline ">{{ item.date_to }}</span>
+      - <span style="color: #f3cb00; font-weight: bold; text-decoration: underline ">{{ item.gate_name }}</span>
+        </h3>
+        {% endfor %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>نام راننده</th>
+                    <th>پلاک</th>
+                    <th>تاریخ ورود</th>
+                    <th>ساعت ورود</th>
+                    <th>تاریخ خروج</th>
+                    <th>ساعت خروج</th>
+                    <th>سرنشین</th>
+                    <th>توضیحات ورود</th>
+                    <th>بازرس ورود</th>
+                    <th>نگهبان ورود</th>
+                    <th>سرشیفت ورود</th>
+                    <th>بازرس خروج</th>
+                    <th>نگهبان خروج</th>
+                    <th>سرشیفت خروج</th>
+                    <th>توضیحات خروج</th>
+                </tr>
+            </thead>
+
+                <tbody>
+                    {% for row in results %}
+                    <tr>
+                        <td style="padding: 1px">{{ loop.index }}</td>
+                        <td>{{row.driver_name}}</td>
+                        <td>{{row.car_plate}}<br>{{row.car_model}}</td>
+                        <td>{{row.entering_date if row.entering_date is not none else ""}}<br></td>
+                        <td>{{row.entering_time if row.entering_time is not none else ""}}</td>
+                        <td>{{row.exiting_date}}</td>
+                        <td>{{row.exiting_time}}</td>
+                        <td>{{row.passenger_name if row.passenger_name is not none else ""}}</td>
+                        <td>{{row.entering_explanation if row.entering_explanation is not none else ""}}</td>
+                        <td>{{row.entering_detective_name if row.entering_detective_name is not none else ""}}</td>
+                        <td>{{row.entering_guard_name if row.entering_guard_name is not none else ""}}</td>
+                        <td>{{row.entering_shift_head_name if row.entering_shift_head_name is not none else ""}}</td>
+                        <td>{{row.exiting_detective_name}}</td>
+                        <td>{{row.exiting_guard_name}}</td>
+                        <td>{{row.exiting_shift_head_name}}</td>
+                        <td>{{row.exiting_explanation}}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div>
+            <button class="print-button" onclick="showPrintWarning()"> 🖨️ چاپ گزارش</button>
+        </div>
+
+    <script>
+        function showPrintWarning() {
+    alert('برای چاپ کامل رنگ‌ها، گزینه "Background Graphics" را فعال کنید.');
+    window.print();
+}
+    </script>
+</body>
+</html>

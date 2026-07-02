@@ -1,0 +1,323 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+
+{% block title %}
+ مجوز های ورود
+{% endblock %}
+
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>مجوز تردد</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/permission.css') }}">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <header>
+        <button class="home-button" type="button" onclick="location.href='/traffic_form'">🏠︎</button>
+        <h3>لیست افراد و خودروهای دارای مجوز ورود</h3>
+
+    </header>
+
+    <div class="permission-table">
+
+            <div class="people-permission-table">
+
+                <div class="filter-class">
+                    <label for="people-filter">فیلتر با نام یا کد ملی</label>
+                    <input id="people-filter">
+                </div>
+
+                {% set status_map = {
+                    'valid': 'معتبر',
+                    'warning': 'نزدیک به انقضا',
+                    'expired': 'منقضی شده'
+                } %}
+
+                <table id="people-table">
+                    <thead>
+                        <tr style="color: yellow">
+                            <th>ردیف</th>
+                            <th>نام</th>
+                            <th>کد ملی</th>
+                            <th>وضعیت مجوز</th>
+                            <th>شماره تماس</th>
+                            <th>تاریخ شروع مجوز</th>
+                            <th>تاریخ پایان مجوز</th>
+                            <th>توضیحات تکمیلی</th>
+                            <th>ثبت کننده مجوز</th>
+                            <th>تاریخ ثبت مجوز</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for p in people_permission %}
+
+                        <tr >
+                            <td  style="color: yellow">{{ loop.index }}</td>
+                            <td>{{p.name}}</td>
+                            <td>{{p.national_code}}</td>
+                            <td class="{{ p.status }}">{{ status_map.get(p.status, p.status) }}</td>
+                            <td>{{p.mobile}}</td>
+                            <td>{{p.people_permission_start_date}}</td>
+                            <td>{{p.people_permission_end_date}}</td>
+                            <td>{{p.explanation_people}}</td>
+                            <td>{{p.detective_name}}</td>
+                            <td>{{p.submit_permission_date}}</td>
+                        </tr>
+                           {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <hr>
+
+            <div class="car-permission-table">
+
+                <div class="filter-class">
+                    <label for="car-filter">فیلتر با نام راننده یا پلاک</label>
+                    <input id="car-filter">
+                </div>
+
+                {% set status_map = {
+                    'valid': 'معتبر',
+                    'warning': 'نزدیک به انقضا',
+                    'expired': 'منقضی شده'
+                } %}
+
+                <table id="car-table">
+
+                    <thead>
+                        <tr style="color: yellow">
+                            <th>ردیف</th>
+                            <th>شماره پلاک</th>
+                            <th>مدل خودرو</th>
+                            <th>وضعیت مجوز</th>
+                            <th>متقاضی مجوز</th>
+                            <th>تاریخ شروع مجوز</th>
+                            <th>تاریخ پایان مجوز</th>
+                            <th>توضیحات تکمیلی</th>
+                            <th>ثبت کننده مجوز</th>
+                            <th>تاریخ ثبت مجوز</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        {% for c in car_permission %}
+
+                        <tr>
+                            <td style="color: yellow">{{loop.index}}</td>
+                            <td>{{c.car_plate}}</td>
+                            <td>{{c.car_model}}</td>
+                            <td class="{{ c.status }}">{{ status_map.get(c.status, c.status) }}</td>
+                            <td>{{c.permission_applicant_name}}</td>
+                            <td>{{c.car_permission_start_date}}</td>
+                            <td>{{c.car_permission_end_date}}</td>
+                            <td>{{c.explanation_car}}</td>
+                            <td>{{c.detective_name}}</td>
+                            <td>{{c.submit_permission_date}}</td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+    </div>
+
+
+    <div class="permission-forms" >
+
+        <div class="add-people-permission">
+
+            <form method="post">
+
+                <div>
+                    <label for="name">نام</label>
+                    <input id="name" name="name" type="text" required>
+                </div>
+
+                <div>
+                    <label for="national-code">کد ملی</label>
+                    <input id="national-code" name="national_code" type="text" pattern="\d{10}" title="کد ملی باید ۱۰ رقم باشد" maxlength="10" required>
+                </div>
+
+                <div>
+                    <label for="mobile">شماره تماس</label>
+                    <input id="mobile" name="mobile" type="number">
+                </div>
+
+                <div>
+                    <label for="people-permission-start-date">تاریخ شروع مجوز</label>
+                    <input id="people-permission-start-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="people_permission_start_date" type=text required>
+                </div>
+
+                <div>
+                    <label for="people-permission-end-date">تاریخ پایان مجوز</label>
+                    <input id="people-permission-end-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="people_permission_end_date" type=text required>
+                </div>
+
+                <div>
+                    <label for="explanation-people">توضیحات</label>
+                    <input id="explanation-people" name="explanation_people" type="text">
+                </div>
+
+                <div>
+                    <button type="submit" id="people-permission-submit" name="form_type" value="people_permission_submit">ثبت مجوز</button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="add-car-permission">
+
+            <form method="post">
+
+                <div>
+                    <label for="car-plate">شماره پلاک</label>
+                    <input id="car-plate" placeholder="425م99" name="car_plate" type="text" required>
+                </div>
+
+                <div>
+                    <label for="car-model">مدل خودرو</label>
+                    <input id="car-model" name="car_model" type="text" required>
+                </div>
+
+                <div>
+                    <label for="permission-applicant-name">نام متقاضی مجوز</label>
+                    <input id="permission-applicant-name" name="permission_applicant_name" type="text" required>
+                </div>
+
+                <div>
+                    <label for="car-permission-start-date">تاریخ شروع مجوز</label>
+                    <input id="car-permission-start-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="car_permission_start_date" type=text required>
+                </div>
+
+                <div>
+                    <label for="car-permission-end-date">تاریخ پایان مجوز</label>
+                    <input id="car-permission-end-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="car_permission_end_date" type=text required>
+                </div>
+
+                <div>
+                    <label for="explanation-car">توضیحات</label>
+                    <input id="explanation-car" name="explanation_car" type="text">
+                </div>
+
+                <div>
+                    <button type="submit" id="car-permission-submit" name="form_type" value="car_permission_submit">ثبت مجوز</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+ </div>
+
+<script>
+
+    // handle date formatting
+
+function setupDateInput(inputId) {
+    const inputElement = document.getElementById(inputId);
+
+    inputElement.addEventListener('input', function(e) {
+        let value = e.target.value;
+
+        // پاک کردن کاراکترهای غیر عددی
+        let cleanValue = value.replace(/[^0-9]/g, '');
+
+        let formattedValue = '';
+
+        // فرمت‌بندی بر اساس تعداد اعداد
+        if (cleanValue.length <= 4) {
+            formattedValue = cleanValue;
+        } else if (cleanValue.length <= 6) {
+            formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+        } else {
+            formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8);
+        }
+
+        e.target.value = formattedValue;
+
+        // تنظیم موقعیت کرسر (اگر نیاز بود)
+        let newCursorPosition = formattedValue.length;
+        e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+    });
+
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    setupDateInput('car-permission-start-date');
+    setupDateInput('car-permission-end-date',);
+    setupDateInput('people-permission-start-date');
+    setupDateInput('people-permission-end-date');
+});
+
+
+
+// FILTER PEOPLE PERMISSION
+const peopleFilterInput = document.getElementById("people-filter");
+const peopleTable = document.getElementById("people-table");
+const peopleRows = peopleTable.querySelectorAll("tbody tr");
+
+peopleFilterInput.addEventListener("input", function () {
+  const searchValue = this.value.trim().toLowerCase();
+
+  peopleRows.forEach((row) => {
+    const nameCell = row.cells[1]?.textContent.trim().toLowerCase() || "";
+    const nationalCodeCell = row.cells[2]?.textContent.trim().toLowerCase() || "";
+
+    const isMatch =
+      nameCell.includes(searchValue) ||
+      nationalCodeCell.includes(searchValue);
+
+    row.style.display = isMatch ? "" : "none";
+  });
+});
+
+
+// FILTER CAR PERMISSION
+const carFilterInput = document.getElementById("car-filter");
+const carTable = document.getElementById("car-table");
+const carRows = carTable.querySelectorAll("tbody tr");
+
+carFilterInput.addEventListener("input", function () {
+  const searchValue = this.value.trim().toLowerCase();
+
+  carRows.forEach((row) => {
+    const nameCell = row.cells[4]?.textContent.trim().toLowerCase() || "";
+    const plateCell = row.cells[1]?.textContent.trim().toLowerCase() || "";
+
+    const isMatch =
+      nameCell.includes(searchValue) ||
+      plateCell.includes(searchValue);
+
+    row.style.display = isMatch ? "" : "none";
+  });
+});
+
+
+</script>
+</body>
+<!--</html>-->
+{% endblock %}

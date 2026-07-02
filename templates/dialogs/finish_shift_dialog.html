@@ -1,0 +1,45 @@
+
+<dialog id="finish_shift_dialog">
+
+    <label style="color:yellow;" for="shift-finish-time">ساعت پایان شیفت</label>
+    <input style="border-color:#7a6b00;" type="time" id="shift-finish-time" name="shift_finish_time">
+
+    <label style="color:yellow;" for="shift-finish-date">تاریخ پایان شیفت</label>
+    <input style="border-color:#7a6b00;" type="text" id="shift-finish-date" maxlength="10" minlength="10" name="shift_finish_date" value="{{ date_shamsi }}">
+
+    <label style="color:yellow;" for="shift-finish-explanation">توضیحات و گزارش</label>
+    <textarea style="border-color:#7a6b00;" id="shift-finish-explanation" name="shift_finish_explanation" rows="5"></textarea>
+
+    <div>
+        <button id="confirm_finish" type="button">پایان شیفت</button>
+        <button onclick="document.getElementById('finish_shift_dialog').close()">انصراف</button>
+    </div>
+
+</dialog>
+
+<script>
+const shiftFinishDate = document.getElementById('shift-finish-date');
+
+shiftFinishDate.addEventListener("input", function(e) {
+    let value = e.target.value;
+    let cursorPosition = e.target.selectionStart; // موقعیت کرسر
+
+    let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+    let formattedValue = '';
+
+    if (cleanValue.length <= 4) {
+        formattedValue = cleanValue;
+    } else if (cleanValue.length <= 6) {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+    } else {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+    }
+
+    e.target.value = formattedValue;
+
+    let newCursorPosition = formattedValue.length;
+    e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+});
+</script>

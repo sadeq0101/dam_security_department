@@ -1,0 +1,47 @@
+<dialog id="exitDialog">
+
+    <input type="hidden" id="traffic_id">
+
+    <label for="exiting-time">ساعت خروج</label>
+    <input type="time" id="exiting-time" name="exiting_time">
+
+    <label for="exiting-date">تاریخ خروج</label>
+    <input type="text" id="exiting-date" maxlength="10" minlength="10" name="exiting_date" value="{{ date_shamsi }}">
+
+    <label for="exiting-explanation">توضیحات</label>
+    <textarea id="exiting-explanation" name="exiting_explanation" rows="5"></textarea>
+
+    <div>
+        <button id="confirmExit" type="button">ثبت خروج</button>
+        <button onclick="document.getElementById('exitDialog').close()">انصراف</button>
+    </div>
+
+</dialog>
+
+
+<script>
+const exitingDate = document.getElementById('exiting-date');
+
+exitingDate.addEventListener("input", function(e) {
+    let value = e.target.value;
+    let cursorPosition = e.target.selectionStart; // موقعیت کرسر
+
+    let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+    let formattedValue = '';
+
+    if (cleanValue.length <= 4) {
+        formattedValue = cleanValue;
+    } else if (cleanValue.length <= 6) {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+    } else {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+    }
+
+    e.target.value = formattedValue;
+
+    let newCursorPosition = formattedValue.length;
+    e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+});
+</script>

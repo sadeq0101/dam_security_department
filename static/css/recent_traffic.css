@@ -1,0 +1,98 @@
+
+body{
+    direction: rtl;
+    text-align: center;
+    background-color: #1E1E2E;
+ }
+
+.main-container{
+    display: block;
+    font-family: "A  Mitra_1 (MRT)",sans-serif;
+    font-size: medium;
+    color: #E4E4E7;
+}
+
+.table-container{
+    direction: rtl;
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1%;
+    margin-bottom: 2%;
+}
+
+table{
+    border-radius: 6px;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+tbody tr:nth-child(odd) {
+background-color: #2F2F40;
+}
+
+th{
+    white-space: nowrap;
+    padding-right: 5px;
+    padding-left: 5px;
+    padding-bottom: 5px ;
+    color: yellow;
+}
+
+td{
+    padding-right: 5px;
+    padding-left: 5px;
+    padding-top: 5px;
+}
+
+
+/* handle row numbers by css*/
+table {
+  counter-reset: rowNumber; /* شروع شمارنده */
+}
+
+table tbody tr {
+  counter-increment: rowNumber; /* افزایش شمارنده به ازای هر tr */
+}
+
+table tbody tr td:first-child::before {
+  content: counter(rowNumber); /* نمایش شماره */
+}
+/* end - handle row numbers by css*/
+
+
+
+.search{
+    margin-top: 1%;
+    margin-bottom: 1%;
+}
+
+.search label{
+    color: #baff00;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+}
+.search select, input{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: large;
+    text-align: center;
+    border-radius: 6px;
+    border-color: #7a6b00;
+}
+
+
+.home-button{
+    font-size: 35px;            /* اندازه متناسب */
+    line-height: 1;             /* baseline حذف → آیکون دقیق وسط */
+    background: none;
+    border: none;
+    color: #E4E4E7;
+    cursor: pointer;
+    position: relative;
+    top: 6px;
+ }
+
+.home-button:hover {
+    color: yellow;
+    background-color: transparent;
+
+}

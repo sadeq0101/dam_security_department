@@ -1,0 +1,45 @@
+<dialog id="noteBookDialog">
+
+    <label for="note-date">تاریخ</label>
+    <input type="text" id="note-date" maxlength="10" minlength="10" name="note_date" value="{{ date_shamsi }}">
+
+    <label for="note-time">ساعت</label>
+    <input type="time" id="note-time" name="note_time">
+
+    <label for="note-text">متن یادداشت</label>
+    <textarea id="note-text" name="note_tex" rows="6" required></textarea>
+
+    <div>
+        <button id="confirm-note" type="button">ثبت</button>
+        <button onclick="document.getElementById('noteBookDialog').close()">انصراف</button>
+    </div>
+
+</dialog>
+
+
+<script>
+const noteDate = document.getElementById('note-date');
+
+noteDate.addEventListener("input", function(e) {
+    let value = e.target.value;
+    let cursorPosition = e.target.selectionStart; // موقعیت کرسر
+
+    let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+    let formattedValue = '';
+
+    if (cleanValue.length <= 4) {
+        formattedValue = cleanValue;
+    } else if (cleanValue.length <= 6) {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+    } else {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+    }
+
+    e.target.value = formattedValue;
+
+    let newCursorPosition = formattedValue.length;
+    e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+});
+</script>

@@ -1,0 +1,278 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+
+{% block title %}
+دفترچه یادداشت
+{% endblock %}
+
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/note_book.css') }}">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <div class="header">
+
+            <div class="add-note">
+                <button id="add-new-note">یادداشت جدید</button>
+            </div>
+
+            <div class="search">
+                <label for="select_filter">فیلتر بر اساس:</label>
+
+                <select id="select_filter" name="filter">
+                    <option value="date_new_to_old">تاریخ: جدید به قدیم</option>
+                    <option value="date_old_to_new">تاریخ: قدیم به جدید</option>
+                    <option value="writer_name">نام نویسنده</option>
+                    <option value="keyword">کلید واژه</option>
+                </select>
+
+                <label for="chosen_filter"></label>
+                <input id="chosen_filter" name="chosen_filter">
+
+           </div>
+
+            <div>
+                <button class="home-button" type="button" name='home_button' onclick=location.href="/traffic_form">🏠︎</button>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="table-container">
+            <table id="notes-table">
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>یادداشت</th>
+                        <th>تاریخ</th>
+                        <th>ساعت</th>
+                        <th>نویسنده</th>
+                    </tr>
+                </thead>
+
+                <tbody id="notes-body">
+                    {% for note in notes %}
+                        <tr>
+                            <td style="color: yellow"></td>
+                            <td>{{note.text}}</td>
+                            <td>{{note.date}}</td>
+                            <td>{{note.time}}</td>
+                            <td>{{note.writer}}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+                <button id="more-notes">یادداشت های بیشتر...</button>
+
+        </div>
+
+    </div>
+
+{% include "dialogs/note_book_dialog.html" %}
+
+<script>
+
+    /* add new note dialog */
+    document.addEventListener('DOMContentLoaded', () =>{
+        const addNoteBtn = document.getElementById('add-new-note')
+        const dialog = document.getElementById('noteBookDialog')
+
+        if (addNoteBtn && dialog) {
+            addNoteBtn.addEventListener('click', function (e) {
+
+                dialog.showModal()
+
+            // set time and date automatically
+            const now = new Date();
+            document.getElementById("note-time").value =
+            now.toTimeString().slice(0,5);
+
+            })
+        }
+    })
+
+
+    /* handle add new note submit button */
+    document.addEventListener('DOMContentLoaded', () =>{
+
+        const noteTime = document.getElementById('note-time');
+        const noteDate = document.getElementById('note-date');
+        const noteText = document.getElementById('note-text');
+
+        const confirmBtn = document.getElementById('confirm-note');
+        const dialog = document.getElementById('noteBookDialog');
+
+        if (confirmBtn && dialog){
+
+            confirmBtn.addEventListener('click', function (e){
+                e.preventDefault();
+
+                fetch('/add_new_note', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                note_date: noteDate.value,
+                note_time: noteTime.value,
+                note_text: noteText.value,
+            })
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.success) {
+
+                    document.getElementById("noteBookDialog").close()
+
+                    window.location.reload()
+
+                    noteText.value = ''
+
+                }
+
+            });
+
+            })
+
+        }
+    })
+
+
+
+
+    /* ---------------- TABLE FILTER ---------------- */
+const searchInput = document.getElementById("chosen_filter");
+const filterType = document.getElementById("select_filter");
+
+searchInput.addEventListener("input", filterTable);
+
+filterType.addEventListener("change", () => {
+
+    searchInput.value = "";
+    filterTable();
+
+});
+
+
+
+function filterTable() {
+    const value = searchInput.value.toLowerCase();
+    const type = filterType.value;
+
+    // ۱. اگر گزینه مرتب‌سازی انتخاب شده، اول مرتب کن
+    if (type === "date_new_to_old") {
+        sortTable("new_to_old");
+        return; // مرتب شد، نیازی به فیلتر نیست
+    } else if (type === "date_old_to_new") {
+        sortTable("old_to_new");
+        return;
+    }
+
+    // ۲. منطق فیلتر برای ستون‌های خاص (نام نویسنده و کلمات کلیدی)
+    const columnIndex = (type === "writer_name") ? 4 : (type === "keyword" ? 1 : -1);
+
+    const rows = document.querySelectorAll("table tbody tr");
+    rows.forEach(row => {
+        if (columnIndex === -1) {
+            row.style.display = "";
+        } else {
+            const cell = row.cells[columnIndex];
+            row.style.display = (cell && cell.textContent.toLowerCase().includes(value)) ? "" : "none";
+        }
+    });
+}
+
+
+function sortTable(order) {
+    const tableBody = document.querySelector("table tbody");
+    const rows = Array.from(tableBody.querySelectorAll("tr"));
+
+    rows.sort((a, b) => {
+        // فرض می‌کنیم تاریخ در ستون دوم (index 1) است
+        // فرمت تاریخ باید قابل تبدیل به زمان باشد (مثلاً yyyy/mm/dd)
+        const dateA = new Date(a.cells[2].textContent.trim());
+        const dateB = new Date(b.cells[2].textContent.trim());
+
+        return order === "new_to_old" ? dateB - dateA : dateA - dateB;
+    });
+
+    // اضافه کردن مجدد سطرها به جدول (DOM به صورت خودکار آن‌ها را جابجا می‌کند)
+    rows.forEach(row => tableBody.appendChild(row));
+}
+
+
+// LOAD MORE NOTES
+let pageNumber = 1
+
+document.addEventListener('DOMContentLoaded', () =>{
+        const moreNotesBtn = document.getElementById('more-notes')
+
+
+        moreNotesBtn.addEventListener('click', async function (e){
+
+            pageNumber ++
+
+           try {
+            // ۳. درخواست به سرور با پارامترهای جدید
+            const response = await fetch(`/load_more_notes?page=${pageNumber}`);
+            const newNotes = await response.json();
+
+            // ۴. اضافه کردن به جدول (Append)
+            if (newNotes.length > 0) {
+
+                const tableBody = document.querySelector("table tbody");
+
+                newNotes.forEach(note => {
+
+                    const row = `<tr>
+                        <td style="color: yellow"></td>
+                        <td>${note.text}</td>
+                        <td>${note.date}</td>
+                        <td>${note.time}</td>
+                        <td>${note.writer}</td>
+                    </tr>`;
+
+                    tableBody.insertAdjacentHTML('beforeend', row);
+                });
+            } else {
+                // اگر دیتایی برنگشت یعنی به انتهای یادداشت‌ها رسیدیم
+                moreNotesBtn.textContent = "یادداشت قدیمی‌تری وجود ندارد";
+                moreNotesBtn.disabled = true;
+            }
+        } catch (error) {
+            console.error("خطا در دریافت یادداشت‌ها:", error);
+        }
+    });
+});
+
+const moreButton = document.getElementById("more-notes");
+const table = document.getElementById('notes-table')
+const rows = table.rows
+
+document.addEventListener('DOMContentLoaded', () =>{
+    if (rows.length >= 21){
+         moreButton.style.display = ''
+    }
+    else {
+         moreButton.style.display = 'none'
+    }
+})
+
+</script>
+
+</body>
+
+
+<!--</html>-->
+{% endblock %}

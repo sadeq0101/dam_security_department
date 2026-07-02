@@ -1,0 +1,177 @@
+body {
+    direction: rtl;
+    text-align: center;
+    background-color: #1E1E2E;
+}
+
+.main-container {
+    display: flex;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    color: whitesmoke;
+    gap: 20px;
+    justify-content: center;
+}
+
+button{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    border-color: #7a6b00;
+    color: #1d1e21;
+    background-color: whitesmoke;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #05d300;
+    color: #061b38;
+    cursor: pointer;
+}
+
+legend {
+    color: yellow;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+fieldset {
+    border-radius: 6px;
+    padding: 20px 10px 20px 10px;
+    margin-bottom: 20px;
+}
+
+.add-system, .add-user{
+    justify-content: center;
+    min-height: 100px;
+    height: 200px;
+    display: flex;
+    gap: 20px;
+}
+
+.labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items:flex-start;
+}
+
+.inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+input{
+    color: #1e1f22;
+    border-color: #7a6b00;
+    background-color: whitesmoke;
+    font-family: "A Mitra_1 (MRT)", sans-serif;
+    font-size: large;
+    border-radius: 6px;
+    text-align: center;
+    box-sizing: border-box;
+    margin-bottom: 5px;
+}
+
+label{
+    margin-bottom: 13px;
+}
+
+select{
+    font-size: 18px;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    background-color: #ffffff;
+    border-radius: 6px;
+    text-align: center;
+    height: 30px;
+}
+
+.delete-system{
+    color: whitesmoke;
+    max-width: 180px;
+    font-size: 14px;
+    margin-top: 5px;
+    padding-right: 5px;
+}
+
+#systems-list-class{
+    display: none;
+    width: min-content;
+    font-size: 12px;
+    background-color: transparent;
+    color: red;
+    border: none;
+    padding-right: 0;
+    margin-right: 10px;
+}
+
+
+table{
+
+    margin-top: 5px;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    white-space: nowrap;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+table button{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: small;
+    background-color: transparent;
+    border-color: transparent;
+    color: red;
+    font-weight: bold;
+}
+table button:hover{
+    color: #ffd500;
+    cursor:pointer;
+}
+tbody tr:nth-child(odd) {
+    background-color: #2F2F40;
+
+}
+th{
+    padding-right: 5px;
+    padding-left: 15px;
+    padding-bottom: 10px ;
+    color: #fffd00;
+}
+td{
+    padding: 5px 0 5px 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+.home-footer{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: right;
+    padding: 12px 0;
+    z-index: 1000;
+}
+.home-button{
+    font-size: 35px;            /* اندازه متناسب */
+    line-height: 1;             /* baseline حذف → آیکون دقیق وسط */
+
+    background: none;
+    border: none;
+    color: #E4E4E7;
+    cursor: pointer;
+    /*position: relative;*/
+    position: fixed;
+    top: 10px;
+    left: 0;
+ }
+.home-button:hover {
+    color: yellow;
+    background-color: transparent;
+
+}

@@ -1,0 +1,128 @@
+body {
+    direction: rtl;
+    text-align: center;
+    background-color: #1E1E2E;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+}
+
+.main-container {
+    display: block;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    color: #E4E4E7;
+}
+
+.get-report {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+}
+.get-report input{
+    height: 35px;
+}
+.get-report label{
+    color: #baff00;
+}
+
+.note-permission-forms-class {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: flex-start;
+
+}
+
+.exit-config-class {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.exit-config-class button:hover {
+    background-color: yellow;
+}
+
+button {
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    border-color: #7a6b00;
+    color: #1d1e21;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+}
+
+button:hover {
+    background-color: #05d300;
+    color: #061b38;
+    cursor: pointer;
+}
+
+input,
+textarea {
+    color: #1e1f22;
+    border-color: #7a6b00;
+    background-color: #d7d6d6;
+    font-family: "A Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    border-radius: 6px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+fieldset {
+    border-radius: 6px;
+    padding: 20px 10px 20px 10px;
+    margin-bottom: 20px;
+
+}
+
+legend {
+    color: yellow;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* فرم‌های مجوز و یادداشت */
+.add-people-permission,
+.add-car-permission,
+.add-new-note {
+    min-height: 300px;
+    height: 330px;
+    display: flex;
+    gap: 5px;
+}
+
+.labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items:flex-start;
+}
+
+.label-row {
+    margin-bottom: 14px;
+}
+
+.inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-row {
+    margin-bottom: 10px;
+}
+
+.submit-row {
+    margin-top: 5px;
+}
+
+select{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    color: #1e1f22;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+    border-color: #7a6b00;
+}
+

@@ -1,0 +1,103 @@
+body{
+    min-height: 100vh;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+        background-image:
+            linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+            url("/static/images/dam.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    direction: rtl;
+    text-align: center;
+    justify-items: center ;
+}
+
+.main-container{
+    display: flex;
+    color: #E4E4E7;
+    gap: 30px;
+}
+
+.form-container{
+    width: 500px;
+    display: block;
+    padding-left: 10px;
+}
+
+.shift-form label,
+.shift-form input,
+.shift-form select,
+.manager-panel-form label,
+.manager-panel-form input{
+    display: block;
+    width: 100%;
+    border-color: #3A3A4A;
+}
+
+.shift-form label,
+.manager-panel-form label{
+    margin: 3px 0 0 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    font-size: 20px;
+}
+.shift-form input,
+.manager-panel-form input{
+    margin-bottom: 5%;
+    color: #1e1f22;
+    background-color: #d7d6d6;
+    padding: 8px 10px;
+    font-size: 20px;
+    border-radius: 6px;
+}
+.shift-form select{
+    font-size: 18px;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    text-align: center;
+    padding-left: 30px;
+    height: 40px;
+}
+.shift-form button,
+.manager-panel-form button{
+    margin-right: 225px;
+    margin-top: 10px;
+    width: 25%;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    border-color: #3A3A4A;
+    color: #1d1e21;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+}
+.shift-form button:hover,
+.manager-panel-form button:hover{
+    background-color: #05d300;
+    color: whitesmoke;
+    cursor:pointer;
+}
+
+input::placeholder{
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: small;
+    text-align: center;
+}
+
+
+.h-divider{
+    margin-top: 20px;
+    border-left: 2px solid #999;
+    height: 520px;
+}
+
+.main-container h3{
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    font-weight: bold;
+}
+
+input{
+    text-align: center;
+}

@@ -1,0 +1,160 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>گزارش گیری</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/get_report.css') }}">
+
+</head>
+<body>
+
+<div class="main-container">
+
+    {% if report_data %}
+        <h3 class="report-title">
+            گزارش تردد از
+            <span class="data-highlight">{{report_data.date_from}}</span>
+            تا
+            <span class="data-highlight">{{report_data.date_to}}</span>
+            -
+            <span class="data-highlight">{{report_data.gate_name}}</span>
+        </h3>
+    {% endif %}
+
+    <div class="search">
+            <label for="select_filter">فیلتر بر اساس:</label>
+
+            <select id="select_filter" name="filter">
+                <option value="driver_name">نام راننده</option>
+                <option value="plate">پلاک</option>
+                <option value="car_model">مدل خودرو</option>
+            </select>
+
+            <input id="chosen_filter" name="chosen_filter" placeholder="پلاک/ نام/مدل">
+
+        </div>
+
+    <div class="table-container" dir="rtl">
+
+        <table id="reportTable">
+
+            <thead>
+
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام راننده</th>
+                    <th>پلاک</th>
+                    <th>مدل خودرو</th>
+                    <th>تاریخ ورود</th>
+                    <th>ساعت ورود</th>
+                    <th>توضیحات ورود</th>
+                    <th>سرنشین ورودی</th>
+                    <th>تاریخ خروج</th>
+                    <th>ساعت خروج</th>
+                    <th>مهمان</th>
+                    <th>بازرس ورودی</th>
+                    <th>نگهبان ورودی</th>
+                    <th>سرشیفت ورودی</th>
+                    <th>بازرس خروجی</th>
+                    <th>نگهبان خروجی</th>
+                    <th>سرشیفت خروجی</th>
+                    <th>توضیحات خروجی</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="reportBody">
+                {% if results %}
+                    {% for item in results %}
+                        <tr>
+                            <td style="color: yellow">{{loop.index}}</td>
+                            <td>{{item.driver_name}}</td>
+                            <td>{{item.car_plate}}</td>
+                            <td>{{item.car_model}}</td>
+                            <td>{{item.entering_date if item.entering_date is not none else ''}}</td>
+                            <td>{{item.entering_time if item.entering_time is not none else ''}}</td>
+                            <td>{{item.entering_explanation if item.entering_explanation is not none else ''}}</td>
+                            <td>{{item.passenger_name if item.passenger_name is not none else ''}}</td>
+                            <td>{{item.exiting_date}}</td>
+                            <td>{{item.exiting_time}}</td>
+                            <td>{{item.is_guest if item.is_guest is not none else ''}}</td>
+                            <td>{{item.entering_detective_name if item.entering_detective_name is not none else ''}}</td>
+                            <td>{{item.entering_guard_name if item.entering_guard_name is not none else ''}}</td>
+                            <td>{{item.entering_shift_head_name if item.entering_shift_head_name is not none else ''}}</td>
+                            <td>{{item.exiting_detective_name}}</td>
+                            <td>{{item.exiting_guard_name}}</td>
+                            <td>{{item.exiting_shift_head_name}}</td>
+                            <td>{{item.exiting_explanation}}</td>
+                        </tr>
+                    {% endfor %}
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+const searchInput = document.getElementById("chosen_filter");
+const filterType = document.getElementById("select_filter");
+
+searchInput.addEventListener("input", filterTable);
+
+filterType.addEventListener("change", () => {
+
+    searchInput.value = "";
+    filterTable();
+
+});
+
+function filterTable(){
+
+    const value = searchInput.value.toLowerCase();
+    const type = filterType.value;
+
+    let columnIndex = -1;
+
+    if(type === "driver_name") columnIndex = 1;
+    if(type === "plate") columnIndex = 2;
+    if(type === "car_model") columnIndex = 3;
+
+    const rows = document.querySelectorAll("table tbody tr");
+
+    rows.forEach(row => {
+
+        if(columnIndex === -1){
+            row.style.display = "";
+            return;
+        }
+
+        const cell = row.cells[columnIndex];
+
+        if(!cell){
+            row.style.display = "none";
+            return;
+        }
+
+        const text = cell.textContent.toLowerCase();
+
+        if(text.includes(value)){
+            row.style.display = "";
+        }else{
+            row.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+<!--</html>-->
+{% endblock %}

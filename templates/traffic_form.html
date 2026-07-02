@@ -1,0 +1,783 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+
+{% block title %}
+ثبت تردد
+{% endblock %}
+
+{% block content %}
+
+<head>
+    <meta charset="UTF-8" >
+    <title>ثبت تردد</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/traffic_form.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="main-container">
+
+
+    <div class="form_and_other_buttons">
+
+        <div class="form-container">
+
+            <div class="entering-form">
+                <div>
+                    <form method="post" id="entering-form-id">
+
+                        <div class="form-right-part">
+
+                            <div class="autocomplete">
+
+                                <label for="car-plate">پلاک خودرو</label>
+                                <input id="car-plate"
+                                       name="car_plate"
+                                       type="text"
+                                       placeholder="123م45"
+                                       autocomplete="off"
+                                       required>
+
+                                <ul id="plate-suggestions"  class="suggestions" ></ul>
+
+                            </div>
+
+                            <label for="car-model">مدل خودرو</label>
+                            <input id="car-model" name="car_model" type="text" placeholder="سمند سفید" required>
+
+                            <label for="driver-name">نام راننده</label>
+                            <input id="driver-name" name="driver_name" type="text" placeholder="محمد رجایی فرد" required>
+
+                            <label for="entering-time">زمان ورود</label>
+                            <input id="entering-time" name="entering_time" type="time" value="{{ time_24 }}">
+
+                            <label for="entering-date">تاریخ ورود</label>
+                            <input id="entering-date" name="entering_date" type="text" maxlength="10" minlength="10" value="{{ date_shamsi }}" required>
+
+                        </div>
+
+                        <div class="form-left-part">
+
+                            <div class="autocomplete">
+
+                                <label for="passenger-name">نام سرنشین ها</label>
+                                <input id="passenger-name" name="passenger_name" type="text" placeholder="شاهرخ ساسانی - اسد هاشمی">
+                                <input id="passenger-name-hidden" name="passenger_name_hidden" type=hidden>
+
+                                <ul id="passenger-name-tag" class="passenger-suggestions"></ul>
+                                <span style="display: flex; align-items: center">
+                                    <button id='clear-passengers-list'>X</button>
+                                    <div id="passenger-selected-list" class="passenger-selected-list-class"></div>
+                                </span>
+
+
+
+
+                            </div>
+    
+                            <label for="entering-explanation">توضیحات</label>
+                            <textarea id="entering-explanation" name="entering_explanation" rows="2"></textarea>
+    
+                            <div class="check-box">
+                                <div>
+                                    <input id="is-guest" name="is_guest" type="checkbox">
+                                </div>
+                                <div>
+                                    <label for="is-guest">مهمان</label>
+                            </div>
+    
+                            </div>
+    
+                            <button type="submit" >ثبت ورود</button>
+
+                        </div>
+
+                   </form>
+                </div>
+        </div>
+
+          <hr style="margin-top: 5%">
+
+        </div>
+
+        <div class="other-buttons">
+            <div class="other-buttons">
+                <button class="finish_shift_button_class">پایان شیفت کاری</button>
+                <button type="button" name="recent_hundred_traffic" onclick="location.href='/recent_traffic'">تردد های اخیر</button>
+                <button type="button" name="permissions" onclick="location.href='/permission'">مجوز ها</button>
+
+                <button type="button" name="search" onclick="location.href='/get_report'">گزارش گیری</button>
+                <button class="only-exit-btn" type="button" name="only_exit">ثبت خروج</button>
+                <button type="button" id="note-book" name="note_book" onclick="location.href='/note_book' ">یادداشت</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <div class="search">
+            <label for="select_filter">فیلتر بر اساس:</label>
+
+            <select id="select_filter" name="filter">
+                <option value="driver_name">نام راننده</option>
+                <option value="plate">پلاک</option>
+                <option value="car_model">مدل خودرو</option>
+            </select>
+
+            <input id="chosen_filter" name="chosen_filter" placeholder="پلاک/ نام/مدل">
+
+        </div>
+
+        <hr>
+
+        <div class="table-scroll">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>ثبت خروج</th>
+                        <th>پلاک خودرو</th>
+                        <th>مدل</th>
+                        <th>نام راننده</th>
+                        <th>ساعت ورود</th>
+                        <th>تاریخ ورود</th>
+                        <th>توضیحات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for entered_cars in entered_cars %}
+                    <tr id="row-{{ entered_cars._id }}">
+
+                        <td style="color: yellow"></td>
+                        <td>
+                            <button class="exit-btn" data-id="{{ entered_cars._id }}">خروج</button>
+                        </td>
+                        <td>{{entered_cars.car_plate}}</td>
+                        <td>{{entered_cars.car_model}}</td>
+                        <td>{{entered_cars.driver_name}}</td>
+                        <td>{{entered_cars.entering_time}}</td>
+                        <td>{{entered_cars.entering_date}}</td>
+                        <td>{{entered_cars.entering_explanation}}</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+<script>
+
+const plateInput = document.getElementById("car-plate");
+const plateSuggestions = document.getElementById("plate-suggestions");
+const nameSuggestions = document.getElementById('passenger-name-tag')
+const driverInput = document.getElementById("driver-name");
+const modelInput = document.getElementById("car-model");
+
+let searchTimeout = null;
+let controller = null;
+
+/* -------- clear auto fields -------- */
+
+function clearAutoFields(){
+    driverInput.value = "";
+    modelInput.value = "";
+}
+
+/* ---------------- AUTOCOMPLETE  for plates ---------------- */
+
+plateInput.addEventListener("input", function(){
+
+    const value = plateInput.value.trim();
+
+    clearTimeout(searchTimeout);
+
+    if(value.length === 0){
+        plateSuggestions.innerHTML = "";
+        clearAutoFields();
+        return;
+    }
+
+    searchTimeout = setTimeout(() => {
+
+        if(controller){
+            controller.abort();
+        }
+
+        controller = new AbortController();
+
+        fetch("/autocomplete_plate?q=" + encodeURIComponent(value), {
+            signal: controller.signal
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            plateSuggestions.innerHTML = "";
+
+            data.forEach(car => {
+
+                const li = document.createElement("li");
+                li.textContent = car.car_plate +' - '+ car.driver_name;
+
+                li.onclick = () => {
+
+                    plateInput.value = car.car_plate;
+                    driverInput.value = car.driver_name || "";
+                    modelInput.value = car.car_model || "";
+
+                    plateSuggestions.innerHTML = "";
+
+                };
+
+                plateSuggestions.appendChild(li);
+
+            });
+
+        })
+        .catch(err => {
+
+            if(err.name !== "AbortError"){
+                console.error(err);
+            }
+
+        });
+
+    }, 200);
+
+    // refresh time automatically
+    const now = new Date();
+    document.getElementById("entering-time").value =
+    now.toTimeString().slice(0,5);
+
+});
+
+
+
+
+/* -------- close suggestion list when clicking outside -------- */
+
+document.addEventListener("click", function(e){
+
+    if(!plateInput.contains(e.target) && !plateSuggestions.contains(e.target)){
+        plateSuggestions.innerHTML = "";
+    }
+
+    if(!nameInput.contains(e.target) && !nameSuggestions.contains(e.target)){
+        nameSuggestions.innerHTML = "";
+    }
+
+});
+
+
+/* ---------------- TABLE FILTER ---------------- */
+const searchInput = document.getElementById("chosen_filter");
+const filterType = document.getElementById("select_filter");
+
+searchInput.addEventListener("input", filterTable);
+
+filterType.addEventListener("change", () => {
+
+    searchInput.value = "";
+    filterTable();
+
+});
+
+function filterTable(){
+
+    const value = searchInput.value.toLowerCase();
+    const type = filterType.value;
+
+    let columnIndex = -1;
+
+    if(type === "driver_name") columnIndex = 4;
+    if(type === "plate") columnIndex = 2;
+    if(type === "car_model") columnIndex = 3;
+
+    const rows = document.querySelectorAll("table tbody tr");
+
+    rows.forEach(row => {
+
+        if(columnIndex === -1){
+            row.style.display = "";
+            return;
+        }
+
+        const cell = row.cells[columnIndex];
+
+        if(!cell){
+            row.style.display = "none";
+            return;
+        }
+
+        const text = cell.textContent.toLowerCase();
+
+        if(text.includes(value)){
+            row.style.display = "";
+        }else{
+            row.style.display = "none";
+        }
+
+    });
+
+}
+
+
+/* handle only exit dialog box */
+document.addEventListener("DOMContentLoaded", () => {
+
+    const btn =  document.querySelector(".only-exit-btn");
+    const dialog = document.getElementById('onlyExitDialog')
+
+    if (btn && dialog){
+        btn.addEventListener('click', function (){
+
+        dialog.showModal()
+
+        // set time and date automatically
+        const now = new Date();
+        document.getElementById("onlyExit-exiting-time").value =
+        now.toTimeString().slice(0,5);
+
+        })
+    }
+})
+
+
+/* handle exit button of OnlyExit dialog box   */
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("confirmOnlyExit").addEventListener("click", function () {
+
+        const exiting_time = document.getElementById("onlyExit-exiting-time").value;
+        const exiting_date = document.getElementById("onlyExit-exiting-date").value;
+        const exiting_explanation = document.getElementById("onlyExit-exiting-explanation").value;
+        const car_plate = document.getElementById("onlyExit-car-plate").value;
+        const driver_name = document.getElementById("onlyExit-driver-name").value;
+        const car_model = document.getElementById("onlyExit-car-model").value;
+
+        if (car_plate.trim() === "" || driver_name.trim() === "") {
+            return;
+        }
+
+        fetch('/only_exit', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                driver_name: driver_name,
+                car_plate: car_plate,
+                car_model: car_model,
+                exiting_time: exiting_time,
+                exiting_explanation: exiting_explanation,
+                exiting_date: exiting_date,
+            })
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.success) {
+                    document.getElementById("onlyExitDialog").close();
+                }
+            });
+    });
+})
+
+
+/* handle exit dialog box */
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".exit-btn");
+  const dialog = document.getElementById("exitDialog");
+
+  if (!dialog || buttons.length === 0) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      document.getElementById("traffic_id").value = btn.dataset.id;
+
+      dialog.showModal();
+
+      // set time automatically
+      const now = new Date();
+      document.getElementById("exiting-time").value = now.toTimeString().slice(0, 5);
+    });
+  });
+});
+
+
+
+/*   handle exit button of box   */
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("confirmExit").addEventListener("click", function () {
+
+        const id = document.getElementById("traffic_id").value;
+        const exit_time = document.getElementById("exiting-time").value;
+        const exit_date = document.getElementById("exiting-date").value;
+        const exit_exp = document.getElementById("exiting-explanation").value;
+
+        fetch("/remove_a_traffic", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                traffic_id: id,
+                exit_time: exit_time,
+                exit_exp: exit_exp,
+                exit_date: exit_date
+            })
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.success) {
+
+                    // پیام موفقیت آمیز بودن خروج
+                    showToast(data.message, data.category);
+
+                    // حذف ردیف از جدول
+                    const row = document.getElementById("row-" + id);
+                    if (row) row.remove();
+
+                    document.getElementById('chosen_filter').value = ''
+
+                    filterTable();
+                    // بستن دیالوگ
+                    document.getElementById("exitDialog").close();
+
+
+                } else {
+                            // پیام ناموفق بودن خروج
+                        showToast(data.message, data.category);
+                }
+
+            });
+
+    });
+})
+
+
+/* handle finish shift dialog box */
+document.addEventListener('DOMContentLoaded', () =>{
+    const btn = document.querySelector(".finish_shift_button_class");
+    const dialog = document.getElementById("finish_shift_dialog")
+
+    if (btn && dialog){
+        btn.addEventListener("click", function(){
+        dialog.showModal();
+
+        // set time and date automatically
+        const now = new Date();
+        document.getElementById("shift-finish-time").value =
+        now.toTimeString().slice(0,5);
+
+    })}
+})
+
+
+/*   handle finish button of box   */
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("confirm_finish").addEventListener("click", function () {
+
+        const shift_finish_time = document.getElementById("shift-finish-time").value;
+        const shift_finish_date = document.getElementById("shift-finish-date").value;
+        const shift_finish_explanation = document.getElementById("shift-finish-explanation").value;
+
+        fetch("/finish_current_shift", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                shift_finish_time: shift_finish_time,
+                shift_finish_date: shift_finish_date,
+                shift_finish_explanation: shift_finish_explanation,
+            })
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.success) {
+                    document.getElementById("finish_shift_dialog").close();
+                    window.location.href = "/";
+                }
+            });
+    });
+})
+
+
+// handle date formatting
+const enteringDate = document.getElementById('entering-date');
+
+enteringDate.addEventListener("input", function(e) {
+    let value = e.target.value;
+    let cursorPosition = e.target.selectionStart; // موقعیت کرسر
+
+    let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+    let formattedValue = '';
+
+    if (cleanValue.length <= 4) {
+        formattedValue = cleanValue;
+    } else if (cleanValue.length <= 6) {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+    } else {
+        formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+    }
+
+    e.target.value = formattedValue;
+
+    let newCursorPosition = formattedValue.length;
+    e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+});
+
+
+
+// handle passenger name
+const passengers = []
+
+document.addEventListener('DOMContentLoaded', () =>{
+    const nameInput = document.getElementById('passenger-name')
+    const hiddenInput = document.getElementById('passenger-name-hidden')
+
+    nameInput.addEventListener("keyup", function(e){
+        if (e.key === 'Enter'){
+
+            e.preventDefault()
+
+            const name = nameInput.value.trim();
+
+            if (name && !passengers.includes(name)) {
+                passengers.push(name);
+            }
+
+             hiddenInput.value = JSON.stringify(passengers);
+
+            console.log(hiddenInput.value);
+
+            const nameList = document.getElementById('passenger-selected-list')
+            nameList.textContent = passengers.join(' - ')
+
+            nameInput.value = "";
+
+            if (passengers.length > 0){
+                const clearNamesBtn = document.getElementById('clear-passengers-list');
+                clearNamesBtn.style.display = 'block';
+            }
+
+        }
+    })
+
+})
+
+
+
+function addPassengerToList(name) {
+    const hiddenInput = document.getElementById('passenger-name-hidden');
+    const nameList = document.getElementById('passenger-selected-list');
+    const nameInput = document.getElementById('passenger-name');
+
+    name = name.trim();
+    if (name && !passengers.includes(name)) {
+        passengers.push(name);
+
+        hiddenInput.value = JSON.stringify(passengers);
+        nameList.textContent = passengers.join(' - ');
+        nameInput.value = ""; // خالی کردن اینپوت پس از اضافه شدن
+    }
+}
+
+
+/* ---------------- AUTOCOMPLETE  for passengers ---------------- */
+const nameInput = document.getElementById('passenger-name');
+
+let currentFocus = -1;
+
+nameInput.addEventListener("input", function(){
+
+    const value = nameInput.value.trim();
+
+    if(value === ""){
+        nameSuggestions.innerHTML = "";
+        currentFocus = -1;
+        return;
+    }
+
+    clearTimeout(searchTimeout);
+
+    searchTimeout = setTimeout(() => {
+
+        if(controller){
+            controller.abort();
+        }
+
+        controller = new AbortController();
+
+        fetch("/autocomplete_passengers?q=" + encodeURIComponent(value), {
+            signal: controller.signal
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            nameSuggestions.innerHTML = "";
+            currentFocus = -1;
+
+            data.forEach((name) => {
+
+                const li = document.createElement("li");
+                li.textContent = name.name;
+                li.classList.add("autocomplete-item");
+
+                li.onclick = () => {
+                    selectItem(li);
+                };
+
+                nameSuggestions.appendChild(li);
+
+            });
+
+        })
+        .catch(err => {
+
+            if(err.name !== "AbortError"){
+                console.error(err);
+            }
+
+        });
+
+    }, 200);
+
+
+});
+
+
+nameInput.addEventListener("keydown", function(e){
+
+    const items = nameSuggestions.getElementsByTagName("li");
+
+    if(e.key === "ArrowDown"){
+        currentFocus++;
+        addActive(items);
+    }
+
+    else if(e.key === "ArrowUp"){
+        currentFocus--;
+        addActive(items);
+    }
+
+    else if(e.key === "Enter"){
+
+        e.preventDefault();
+
+        if(currentFocus > -1 && items[currentFocus]){
+            selectItem(items[currentFocus]);
+        }
+
+    }
+
+});
+
+
+function selectItem(element) {
+    // به جای اینکه فقط مقدار را در اینپوت بنویسد، آن را به لیست اضافه می‌کند
+    addPassengerToList(element.textContent);
+
+    nameSuggestions.innerHTML = "";
+    currentFocus = -1;
+}
+
+
+nameInput.addEventListener("keyup", function(e){
+    if (e.key === 'Enter'){
+        e.preventDefault();
+        addPassengerToList(nameInput.value);
+    }
+});
+
+
+function addActive(items){
+
+    if(!items.length) return;
+
+    removeActive(items);
+
+    if(currentFocus >= items.length)
+        currentFocus = 0;
+
+    if(currentFocus < 0)
+        currentFocus = items.length - 1;
+
+    items[currentFocus].classList.add("autocomplete-active");
+    items[currentFocus].scrollIntoView({
+    block: "nearest",
+    behavior: "smooth"
+});
+}
+
+
+function removeActive(items){
+
+    for(let i = 0; i < items.length; i++){
+        items[i].classList.remove("autocomplete-active");
+    }
+
+}
+
+
+document.addEventListener("click", function(e){
+
+    if(e.target !== nameInput){
+        nameSuggestions.innerHTML = "";
+    }
+
+});
+
+
+document.addEventListener('DOMContentLoaded', () =>{
+    clearNamesBtn = document.getElementById('clear-passengers-list');
+
+    clearNamesBtn.addEventListener('click', function (e) {
+
+        e.preventDefault();
+
+        const nameList = document.getElementById('passenger-selected-list');
+        const hiddenInput = document.getElementById('passenger-name-hidden');
+        nameList.innerHTML = '';
+        hiddenInput.value = '';
+
+        passengers.length = 0
+
+        clearNamesBtn.style.display = 'none';
+
+    })
+})
+
+
+</script>
+
+
+{% include "dialogs/exit_dialog.html" %}
+{% include "dialogs/only_exit_dialog.html" %}
+{% include "dialogs/finish_shift_dialog.html" %}
+
+</body>
+<!--</html>-->
+{% endblock %}

@@ -1,0 +1,194 @@
+
+body{
+    direction: rtl;
+    text-align: center;
+    background-color: #1E1E2E;
+ }
+
+.main-container{
+    display: block;
+    font-family: "A  Mitra_1 (MRT)",sans-serif;
+    color: #E4E4E7;
+
+}
+
+.permission-table{
+    display: flex;
+    gap: 10px;
+    min-height: 550px;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+}
+
+.people-permission-table, .car-permission-table{
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #2F2F40;
+}
+
+th{
+    padding-right: 5px;
+    padding-left: 15px;
+    padding-bottom: 10px ;
+}
+
+td{
+    padding-right: 5px;
+    padding-left: 15px;
+    padding-top: 5px;
+}
+
+
+.permission-forms{
+    display: block;
+    flex-direction: column;
+    text-align: center;
+    font-size: medium;
+}
+
+.add-people-permission form,
+.add-car-permission form{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1%;
+    justify-content: center;
+    margin-top: 1%;
+    margin-bottom: 3%;
+}
+
+.add-people-permission form div,
+.add-car-permission form div{
+    display: flex;
+    flex-direction: column;
+    width: 10%;
+}
+
+
+label{
+    margin-bottom: 3px;
+    font-weight: bold;
+    color: yellow;
+}
+
+/* input */
+input{
+    height: 20px;
+    padding: 5px;
+    color: #1e1f22;
+    border-color: #7a6b00;
+    background-color: #d7d6d6;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    border-radius: 6px;
+}
+
+button{
+    height: 35px;
+    margin-top: 25px;
+    padding: 5px 15px;
+    font-family: "A  Mitra_1 (MRT)", sans-serif;
+    font-size: medium;
+    border-color: #7a6b00;
+    color: #1d1e21;
+    background-color: #d7d6d6;
+    border-radius: 6px;
+    width: 70%;
+}
+
+button:hover{
+     background-color: #05d300;
+    color: #061b38;
+    cursor:pointer;
+}
+
+
+header{
+    background-color: #2e2e4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 40px;
+    position: relative;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+h3{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: #baff00;
+    font-size: 22px;
+    line-height: 1;             /* باعث می‌شود دقیقاً وسط شود */
+}
+
+.home-button{
+    margin-right: auto;
+    margin-left: 16px;
+
+    width: 50px;
+    height: 50px;               /* یک مربع واقعی */
+    display: flex;
+    align-items: center;        /* آیکون دقیقاً وسط */
+    justify-content: center;
+
+    font-size: 35px;            /* اندازه متناسب */
+    line-height: 1;             /* baseline حذف → آیکون دقیق وسط */
+    background: none;
+    border: none;
+    color: #E4E4E7;
+    cursor: pointer;
+
+    padding-bottom: 20px;
+}
+
+.home-button:hover {
+    color: yellow;
+    background-color: transparent;
+}
+
+
+.filter-class{
+    margin-bottom: 10px;
+    }
+.filter-class label{
+    color: #baff00;
+}
+
+.expired {
+    color: #ff0000;
+    /*background-color: #ff0000;*/
+}
+.expired::before {
+  content: "⛔️ ";
+}
+
+
+.warning {
+    color: #f6f672;
+    /*background-color: #fffd00;*/
+}
+.warning::before {
+  content: "⚠️ ";
+}
+
+
+.valid {
+    color: #00ff00;
+    /*background-color: #00ff00;*/
+}
+.valid::before {
+  content: "✅️ ";
+}

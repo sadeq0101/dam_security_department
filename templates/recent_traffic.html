@@ -1,0 +1,149 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+
+{% block title %}
+تردد های اخیر
+{% endblock %}
+
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>تردد های اخیر</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recent_traffic.css') }}">
+
+</head>
+
+
+
+<body>
+
+
+<div class="main-container">
+
+    <div class="search">
+
+    <label for="select_filter">فیلتر بر اساس:</label>
+        <select id="select_filter" name="filter">
+            <option value="driver_name">نام راننده</option>
+            <option value="plate">پلاک</option>
+            <option value="car_model">مدل خودرو</option>
+        </select>
+
+    <label for="chosen_filter"></label>
+    <input id="chosen_filter" name="chosen_filter" placeholder="پلاک/ نام/مدل">
+
+    <button class="home-button" type="button" name='home_button' onclick=location.href="/traffic_form">🏠︎</button>
+</div>
+
+
+
+    <hr>
+
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ردیف</th>
+                    <th>پلاک خودرو</th>
+                    <th>مدل خودرو</th>
+                    <th>نام راننده</th>
+                    <th>تاریخ ورود</th>
+                    <th>ساعت ورود</th>
+                    <th>تاریخ خروج</th>
+                    <th>ساعت خروج</th>
+                    <th>سرنشین ها</th>
+                    <th>مهمان</th>
+                    <th>توضیحات ورود</th>
+                    <th>توضیحات خروج</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for traffic in traffic %}
+                    <tr>
+                        <td style="color: yellow"></td>
+                        <td>{{ traffic.car_plate }}</td>
+                        <td>{{ traffic.car_model }}</td>
+                        <td>{{ traffic.driver_name }}</td>
+                        <td>{{ traffic.entering_date if traffic.entering_date is not none else ''}}</td>
+                        <td>{{ traffic.entering_time if traffic.entering_time is not none else ''}}</td>
+                        <td>{{ traffic.exiting_date }}</td>
+                        <td>{{ traffic.exiting_time }}</td>
+                        <td>{{ traffic.passenger_name if traffic.passenger_name is not none else ''}}</td>
+                        <td>{{ traffic.is_guest if traffic.is_guest is not none else ''}}</td>
+                        <td>{{ traffic.entering_explanation if traffic.entering_explanation is not none else ''}}</td>
+                        <td>{{ traffic.exiting_explanation }}</td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    /* ---------------- TABLE FILTER ---------------- */
+const searchInput = document.getElementById("chosen_filter");
+const filterType = document.getElementById("select_filter");
+
+searchInput.addEventListener("input", filterTable);
+
+filterType.addEventListener("change", () => {
+
+    searchInput.value = "";
+    filterTable();
+
+});
+
+function filterTable(){
+
+    const value = searchInput.value.toLowerCase();
+    const type = filterType.value;
+
+    let columnIndex = -1;
+
+    if(type === "driver_name") columnIndex = 3;
+    if(type === "plate") columnIndex = 1;
+    if(type === "car_model") columnIndex = 2;
+
+    const rows = document.querySelectorAll("table tbody tr");
+
+    rows.forEach(row => {
+
+        if(columnIndex === -1){
+            row.style.display = "";
+            return;
+        }
+
+        const cell = row.cells[columnIndex];
+
+        if(!cell){
+            row.style.display = "none";
+            return;
+        }
+
+        const text = cell.textContent.toLowerCase();
+
+        if(text.includes(value)){
+            row.style.display = "";
+        }else{
+            row.style.display = "none";
+        }
+
+    });
+
+}
+</script>
+
+
+</body>
+<!--</html>-->
+{% endblock %}

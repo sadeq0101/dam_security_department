@@ -1,0 +1,269 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="fa" dir="rtl">-->
+{% extends "base.html" %}
+{% block content %}
+
+<html lang="fa" >
+<head>
+    <meta charset="UTF-8">
+    <title>بخش مدیریت</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/management.css') }}">
+
+</head>
+<body>
+
+    <div class="main-container">
+
+
+        <form id="get-report-form-id" method="POST" class="get-report">
+
+            <fieldset>
+
+                <legend>گزارش گیری</legend>
+
+                <label for="gate-name-report">دروازه</label>
+                <select id="gate-name-report" name="gate_name">
+                    {% for system in systems %}
+                    <option>{{system.system_name}}</option>
+                    {% endfor %}
+                </select>
+
+
+                <label for="date-from">از</label>
+                <input id="date-from" name="date_from" maxlength="10" minlength="10" placeholder="1405-12-08" type="text" required>
+
+                <label for="date-to">تا</label>
+                <input id="date-to" name="date_to" maxlength="10" minlength="10" placeholder="1405-12-08" type="text" required>
+
+                <button type="submit" id="show-button" formaction="/manager_report_show" >🔍مشاهده</button>
+                <button type="submit" id="printable-button" formaction="/manager_report_printable">🖨️ نسخه چاپی ️</button>
+                <button type="submit" id="excel-button" formaction="/manager_report_excel">📗 نسخه اکسل</button>
+
+            </fieldset>
+        </form>
+
+        <div class="note-permission-forms-class">
+
+            <form id="people-permission-form-id" action="/manager_add_people_permission" method="POST">
+
+                <fieldset>
+
+                    <legend>افزودن مجوز برای اشخاص</legend>
+
+                    <div class="add-people-permission">
+
+                        <div class="labels">
+                            <div class="label-row"><label for="people-permission-for-gate-name">ثبت برای دروازه</label></div>
+                            <div class="label-row"><label for="name">نام</label></div>
+                            <div class="label-row"><label for="national-code">کد ملی</label></div>
+                            <div class="label-row"><label for="mobile">شماره تماس</label></div>
+                            <div class="label-row"><label for="people-permission-start-date">تاریخ شروع مجوز</label></div>
+                            <div class="label-row"><label for="people-permission-end-date">تاریخ پایان مجوز</label></div>
+                            <div class="label-row"><label for="explanation-people">توضیحات</label></div>
+                        </div>
+
+                        <div class="inputs">
+<!--                            <div class="input-row"><input id="people-permission-for-gate-name" name="people_permission_for_gate_name" type="number" required></div>-->
+                            <select class="input-row" id="people-permission-for-gate-name" name="people_permission_for_gate_name" required>
+                                {% for system in systems %}
+                                <option>{{system.system_name}}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="input-row"><input id="name" name="name" type="text" required></div>
+                            <div class="input-row"><input id="national-code" name="national_code" type="text" pattern="\d{10}" title="کد ملی باید ۱۰ رقم باشد" maxlength="10" required></div>
+                            <div class="input-row"><input id="mobile" name="mobile" type="number"></div>
+                            <div class="input-row"><input id="people-permission-start-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="people_permission_start_date" type="text" required></div>
+                            <div class="input-row"><input id="people-permission-end-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="people_permission_end_date" type="text" required></div>
+                            <div class="input-row"><textarea id="explanation-people" name="explanation_people"></textarea></div>
+                            <div><input type="hidden" value="{{date_shamsi}}" name="submit_people_permission_date"></div>
+                            <div class="submit-row"><button type="submit" id="people-permission-submit">ثبت مجوز</button></div>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+
+            <form id="car-permission-form-id" action="/manager_add_car_permission" method="POST">
+
+                <fieldset>
+
+                    <legend>افزودن مجوز برای وسایل نقلیه</legend>
+
+                    <div class="add-car-permission">
+
+                        <div class="labels">
+                            <div class="label-row"><label for="car-permission-for-gate-name">ثبت برای دروازه</label></div>
+                            <div class="label-row"><label for="car-plate">شماره پلاک</label></div>
+                            <div class="label-row"><label for="car-model">مدل خودرو</label></div>
+                            <div class="label-row"><label for="permission-applicant-name">نام متقاضی مجوز</label></div>
+                            <div class="label-row"><label for="car-permission-start-date">تاریخ شروع مجوز</label></div>
+                            <div class="label-row"><label for="car-permission-end-date">تاریخ پایان مجوز</label></div>
+                            <div class="label-row"><label for="explanation-car">توضیحات</label></div>
+                        </div>
+
+                        <div class="inputs">
+<!--                            <div class="input-row"><input id="car-permission-for-gate-name" name="var_permission_for_gate_name" type="number" required></div>-->
+                            <select class="input-row" id="car-permission-for-gate-name" name="car_permission_for_gate_name" required>
+                            {% for system in systems %}
+                                <option>{{system.system_name}}</option>
+                                {% endfor %}
+                            </select>
+
+                            <div class="input-row"><input id="car-plate" placeholder="425م99" name="car_plate" type="text" required></div>
+                            <div class="input-row"><input id="car-model" name="car_model" type="text" required></div>
+                            <div class="input-row"><input id="permission-applicant-name" name="permission_applicant_name" type="text" required></div>
+                            <div class="input-row"><input id="car-permission-start-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="car_permission_start_date" type="text" required></div>
+                            <div class="input-row"><input id="car-permission-end-date" maxlength="10" minlength="10" placeholder="1400-01-15" name="car_permission_end_date" type="text" required></div>
+                            <div class="input-row"><textarea id="explanation-car" name="explanation_car"></textarea></div>
+                            <div><input type="hidden" name="submit_car_permission_date" value="{{shamsi_date}}"></div>
+
+                            <div class="submit-row"><button type="submit" id="car-permission-submit">ثبت مجوز</button></div>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+
+            <form id="note-form-id" action="/manager_add_note" method="POST">
+
+                <fieldset>
+
+                    <legend>افزودن یادداشت</legend>
+
+                    <div class="add-new-note">
+
+                        <div class="labels">
+                            <div class="label-row"><label for="new-note-for-gate-name">یادداشت برای دروازه</label></div>
+                            <div style="margin-bottom: 145px" class="label-row"><label for="note-text">متن یادداشت</label></div>
+                            <div class="label-row"><label for="note-time">ساعت</label></div>
+                            <div class="label-row"><label for="note-date">تاریخ</label></div>
+                        </div>
+
+                        <div class="inputs">
+<!--                            <div class="input-row"><input id="new-note-for-gate-name" name="new_note_for_gate_name" type="number" required></div>-->
+                            <select class="input-row" id="new-note-for-gate-name" name="new_note_for_gate_name">
+                            {% for system in systems %}
+                                <option>{{system.system_name}}</option>
+                                {% endfor %}
+                            </select>
+
+                            <div class="input-row"><textarea id="note-text" name="note_text" rows="7" required></textarea></div>
+                            <div class="input-row"><input id="note-time" name="note_time" type="time" value="{{time_24}}"></div>
+                            <div class="input-row"><input id="note-date" name="note_date" type="text" value="{{date_shamsi}}"></div>
+
+                            <div class="submit-row"><button type="submit">درج یادداشت</button></div>
+                        </div>
+
+                    </div>
+
+                </fieldset>
+            </form>
+
+        </div>
+
+        <div id="exit-config-id" class="exit-config-class">
+            <button id="exit-button">خروج</button>
+            <button id="configuration" onclick="location.href='/manager_configuration'">تنظیمات</button>
+        </div>
+
+    </div>
+
+
+<script>
+// handle date inputs
+const dateFrom = document.getElementById('date-from');
+const dateTo = document.getElementById('date-to');
+const peopleStart = document.getElementById('people-permission-start-date');
+const peopleEnd = document.getElementById('people-permission-end-date');
+const carStart = document.getElementById('car-permission-start-date');
+const carEnd = document.getElementById('car-permission-end-date')
+const noteDate = document.getElementById('note-date')
+
+function handleDateFormat(dateInput){
+
+    dateInput.addEventListener("input", function(e) {
+        let value = e.target.value;
+        let cleanValue = value.replace(/[^0-9]/g, ''); // فقط اعداد نگه داشته میشن
+
+        let formattedValue = '';
+
+        if (cleanValue.length <= 4) {
+            formattedValue = cleanValue;
+        } else if (cleanValue.length <= 6) {
+            formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6);
+        } else {
+            formattedValue = cleanValue.substring(0, 4) + '-' + cleanValue.substring(4, 6) + '-' + cleanValue.substring(6, 8); // 8 رقمی برای سال کامل
+        }
+
+
+        e.target.value = formattedValue;
+
+        let newCursorPosition = formattedValue.length;
+        e.target.setSelectionRange(newCursorPosition, newCursorPosition);
+
+
+    });
+    }
+
+handleDateFormat(dateFrom)
+handleDateFormat(dateTo)
+handleDateFormat(peopleStart)
+handleDateFormat(peopleEnd)
+handleDateFormat(carStart)
+handleDateFormat(carEnd)
+handleDateFormat(noteDate)
+
+
+// handle exit button
+document.addEventListener('DOMContentLoaded', () => {
+
+    const exitBtn = document.getElementById('exit-button');
+    if (!exitBtn) return;
+
+    exitBtn.addEventListener('click', async function (e) {
+        e.preventDefault();
+
+        exitBtn.disabled = true;
+
+        try {
+            const res = await fetch('/manager_logout', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ login: false })
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                exitBtn.disabled = false;
+
+            } else {
+                location.href = '/login'
+            }
+
+
+        } catch (err) {
+            console.error('request failed:', err);
+            exitBtn.disabled = false;
+        }
+    });
+
+});
+
+
+</script>
+
+</body>
+
+</html>
+
+{% endblock %}
